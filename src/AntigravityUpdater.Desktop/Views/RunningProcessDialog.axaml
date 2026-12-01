@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AntigravityUpdater.Desktop.Views.RunningProcessDialog"
+        Title="Antigravity Is Running"
+        Width="520"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent, None"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner">
+  <Border CornerRadius="16"
+          BorderThickness="1"
+          BorderBrush="{DynamicResource GnomeBorderBrush}"
+          Background="{DynamicResource GnomeWindowBg}"
+          ClipToBounds="True">
+    <StackPanel>
+      <!-- Draggable GNOME Dialog Header -->
+      <Border Background="{DynamicResource GnomeHeaderBg}"
+              BorderBrush="{DynamicResource GnomeSeparatorBrush}"
+              BorderThickness="0,0,0,1"
+              Padding="20,14"
+              PointerPressed="OnHeaderPointerPressed">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <TextBlock Grid.Column="0"
+                     Text="Running Antigravity Process Detected"
+                     FontSize="16"
+                     FontWeight="Bold"
+                     VerticalAlignment="Center" />
+          <Button Grid.Column="1"
+                  Classes="gnome-window-btn"
+                  Click="OnCancelClicked"
+                  ToolTip.Tip="Close (Esc)">
+            <Path Width="9"
+                  Height="9"
+                  Stretch="Uniform"
+                  Stroke="{DynamicResource GnomeTextPrimary}"
+                  StrokeThickness="1.7"
+                  StrokeLineCap="Round"
+                  Data="M 1,1 L 9,9 M 9,1 L 1,9" />
+          </Button>
+        </Grid>
+      </Border>
+
+      <StackPanel Margin="20" Spacing="16">
+        <TextBlock x:Name="SummaryText"
+                   FontSize="13"
+                   TextWrapping="Wrap"
+                   Foreground="{DynamicResource GnomeTextSecondary}" />
+
+        <Border CornerRadius="10"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource GnomeSubtleBorderBrush}"
+                Padding="14"
+                Background="{DynamicResource GnomeWellBg}">
+          <StackPanel x:Name="ProcessListPanel" Spacing="6" />
+        </Border>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10">
+          <Button x:Name="CancelButton"
+                  Content="Cancel"
+                  Click="OnCancelClicked" />
+          <Button x:Name="ContinueAnywayButton"
+                  Content="Update Target Anyway"
+                  Click="OnContinueAnywayClicked"
+                  IsVisible="False" />
+          <Button x:Name="CloseAndContinueButton"
+                  Content="Close Running App &amp; Continue"
+                  Classes="accent"
+                  Click="OnCloseAndContinueClicked" />
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

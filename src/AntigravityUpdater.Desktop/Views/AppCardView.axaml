@@ -1,0 +1,145 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AntigravityUpdater.Desktop.ViewModels"
+             x:Class="AntigravityUpdater.Desktop.Views.AppCardView"
+             x:DataType="vm:AppCardViewModel">
+  <Border CornerRadius="14"
+          BorderThickness="1"
+          BorderBrush="{DynamicResource GnomeBorderBrush}"
+          Background="{DynamicResource GnomeCardBg}"
+          Padding="20">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="13">
+      <!-- Header + Status Pill Badge -->
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <StackPanel Grid.Column="0" Spacing="2">
+          <TextBlock Text="{Binding DisplayName}"
+                     FontSize="17"
+                     FontWeight="Bold" />
+          <TextBlock Text="{Binding Subtitle}"
+                     FontSize="12"
+                     Foreground="{DynamicResource GnomeTextSecondary}" />
+        </StackPanel>
+
+        <Border Grid.Column="1"
+                VerticalAlignment="Top"
+                CornerRadius="99"
+                Padding="11,4"
+                Background="{Binding StatusBadgeBackground}">
+          <TextBlock Text="{Binding StatusBadgeText}"
+                     Foreground="{Binding StatusBadgeForeground}"
+                     FontSize="11.5"
+                     FontWeight="SemiBold" />
+        </Border>
+      </Grid>
+
+      <!-- Recessed Version Comparison Well -->
+      <Border Grid.Row="1"
+              CornerRadius="10"
+              BorderThickness="1"
+              BorderBrush="{DynamicResource GnomeSubtleBorderBrush}"
+              Background="{DynamicResource GnomeWellBg}"
+              Padding="14,11">
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="4">
+          <TextBlock Grid.Row="0" Grid.Column="0"
+                     Text="Installed Version"
+                     FontSize="11"
+                     FontWeight="Medium"
+                     Foreground="{DynamicResource GnomeTextSecondary}" />
+          <TextBlock Grid.Row="0" Grid.Column="1"
+                     Text="Latest Official Version"
+                     FontSize="11"
+                     FontWeight="Medium"
+                     Foreground="{DynamicResource GnomeTextSecondary}" />
+          <TextBlock Grid.Row="1" Grid.Column="0"
+                     Text="{Binding InstalledVersionText}"
+                     FontSize="15"
+                     FontWeight="SemiBold" />
+          <TextBlock Grid.Row="1" Grid.Column="1"
+                     Text="{Binding LatestVersionText}"
+                     FontSize="15"
+                     FontWeight="SemiBold" />
+        </Grid>
+      </Border>
+
+      <!-- Target Folder -->
+      <StackPanel Grid.Row="2" Spacing="3">
+        <TextBlock Text="Target Sibling Folder"
+                   FontSize="11"
+                   FontWeight="Medium"
+                   Foreground="{DynamicResource GnomeTextSecondary}" />
+        <TextBlock Text="{Binding TargetPath}"
+                   FontFamily="JetBrains Mono, Adwaita Mono, monospace"
+                   FontSize="11.5"
+                   Foreground="{DynamicResource GnomeTextSecondary}"
+                   TextTrimming="CharacterEllipsis"
+                   ToolTip.Tip="{Binding TargetPath}" />
+      </StackPanel>
+
+      <!-- New Installation Banner (shown when app is missing at specified path) -->
+      <Border Grid.Row="3"
+              IsVisible="{Binding IsNotInstalled}"
+              CornerRadius="10"
+              BorderThickness="1"
+              BorderBrush="{DynamicResource GnomeInfoBannerBorderBrush}"
+              Background="{DynamicResource GnomeInfoBannerBg}"
+              Padding="12,9">
+        <StackPanel Spacing="2">
+          <TextBlock Text="Not installed at specified path"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource GnomeInfoBannerFg}" />
+          <TextBlock Text="Select New Install below to download and install a fresh copy here."
+                     FontSize="11.5"
+                     TextWrapping="Wrap"
+                     Foreground="{DynamicResource GnomeInfoBannerFg}"
+                     Opacity="0.9" />
+        </StackPanel>
+      </Border>
+
+      <!-- Progress Bar & Status -->
+      <StackPanel Grid.Row="4" Spacing="6" MinHeight="38">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <TextBlock Grid.Column="0"
+                     Text="{Binding ProgressMessage}"
+                     FontSize="12"
+                     TextTrimming="CharacterEllipsis"
+                     ToolTip.Tip="{Binding ProgressMessage}" />
+          <TextBlock Grid.Column="1"
+                     Text="{Binding DetailMessage}"
+                     FontSize="11"
+                     Foreground="{DynamicResource GnomeTextSecondary}" />
+        </Grid>
+        <ProgressBar Minimum="0"
+                     Maximum="100"
+                     Value="{Binding ProgressValue}"
+                     IsIndeterminate="{Binding IsProgressIndeterminate}"
+                     IsVisible="{Binding IsProgressVisible}" />
+      </StackPanel>
+
+      <!-- Action Buttons -->
+      <WrapPanel Grid.Row="5" Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+        <Button Content="Check for updates"
+                Command="{Binding CheckForUpdatesCommand}"
+                IsEnabled="{Binding CanCheck}" />
+
+        <Button Content="New Install"
+                Classes="accent"
+                Command="{Binding InstallCommand}"
+                IsVisible="{Binding IsNotInstalled}"
+                IsEnabled="{Binding CanInstall}"
+                ToolTip.Tip="Download and install a fresh copy at the specified path" />
+
+        <Button Content="Update"
+                Classes="accent"
+                Command="{Binding UpdateCommand}"
+                IsVisible="{Binding IsInstalled}"
+                IsEnabled="{Binding CanUpdate}"
+                ToolTip.Tip="Download and cleanly update this installation" />
+
+        <Button Content="Cancel"
+                Command="{Binding CancelCommand}"
+                IsVisible="{Binding CanCancel}" />
+      </WrapPanel>
+    </Grid>
+  </Border>
+</UserControl>

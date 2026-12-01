@@ -1,0 +1,233 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AntigravityUpdater.Desktop.ViewModels"
+        xmlns:views="using:AntigravityUpdater.Desktop.Views"
+        x:Class="AntigravityUpdater.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Antigravity Updater"
+        Width="960"
+        Height="730"
+        MinWidth="760"
+        MinHeight="590"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent, None"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen">
+  <Grid>
+    <!-- Rounded GNOME 50 Window Shell -->
+    <Border x:Name="WindowShell"
+            CornerRadius="16"
+            BorderThickness="1"
+            BorderBrush="{DynamicResource GnomeBorderBrush}"
+            Background="{DynamicResource GnomeWindowBg}"
+            ClipToBounds="True">
+      <Grid RowDefinitions="Auto,*">
+        <!-- Adwaita HeaderBar (Draggable, no window corner buttons) -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource GnomeHeaderBg}"
+                BorderBrush="{DynamicResource GnomeSeparatorBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="20,14"
+                PointerPressed="OnHeaderPointerPressed">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+            <!-- App Emblem -->
+            <Border Grid.Column="0"
+                    Width="36"
+                    Height="36"
+                    CornerRadius="10"
+                    Background="{DynamicResource GnomeAccentBg}"
+                    VerticalAlignment="Center">
+              <PathIcon Width="18"
+                        Height="18"
+                        Foreground="White"
+                        Data="M12,2L19,9H14.5V16H9.5V9H5L12,2M5,18H19V20H5V18Z" />
+            </Border>
+
+            <!-- Title & Subtitle -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+              <TextBlock Text="Antigravity Updater"
+                         FontSize="16"
+                         FontWeight="Bold" />
+              <TextBlock Text="Check, update, and install Antigravity App &amp; IDE"
+                         FontSize="12"
+                         Foreground="{DynamicResource GnomeTextSecondary}" />
+            </StackPanel>
+
+            <!-- HeaderBar Controls & GNOME 50 Window Buttons -->
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Spacing="10">
+              <Border CornerRadius="99"
+                      Padding="11,5"
+                      BorderThickness="1"
+                      BorderBrush="{DynamicResource GnomeSubtleBorderBrush}"
+                      Background="{DynamicResource GnomePillBg}"
+                      VerticalAlignment="Center">
+                <TextBlock Text="{Binding SessionDisplay}"
+                           FontSize="11.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource GnomeTextSecondary}" />
+              </Border>
+
+              <Button Content="Check All"
+                      Classes="pill"
+                      Command="{Binding CheckAllCommand}" />
+
+              <!-- GNOME 50 Circular Window Controls -->
+              <StackPanel Orientation="Horizontal"
+                          VerticalAlignment="Center"
+                          Margin="4,0,0,0"
+                          Spacing="8">
+                <Button Classes="gnome-window-btn"
+                        Click="OnMinimizeClicked"
+                        ToolTip.Tip="Minimize">
+                  <Border Width="10"
+                          Height="1.6"
+                          CornerRadius="1"
+                          Margin="0,3,0,0"
+                          Background="{DynamicResource GnomeTextPrimary}" />
+                </Button>
+
+                <Button x:Name="MaximizeButton"
+                        Classes="gnome-window-btn"
+                        Click="OnMaximizeClicked"
+                        ToolTip.Tip="Maximize">
+                  <Panel Width="10" Height="10">
+                    <Border x:Name="MaximizeIcon"
+                            Width="9"
+                            Height="9"
+                            CornerRadius="1.5"
+                            BorderThickness="1.6"
+                            BorderBrush="{DynamicResource GnomeTextPrimary}" />
+                    <Path x:Name="RestoreIcon"
+                          IsVisible="False"
+                          Width="10"
+                          Height="10"
+                          Stretch="Uniform"
+                          Stroke="{DynamicResource GnomeTextPrimary}"
+                          StrokeThickness="1.5"
+                          Data="M 2,3.5 H 8 V 9.5 H 2 Z M 3.5,3.5 V 1.5 H 9.5 V 7.5 H 8" />
+                  </Panel>
+                </Button>
+
+                <Button Classes="gnome-window-btn"
+                        Click="OnQuitClicked"
+                        ToolTip.Tip="Close (Ctrl+Q)">
+                  <Path Width="9"
+                        Height="9"
+                        Stretch="Uniform"
+                        Stroke="{DynamicResource GnomeTextPrimary}"
+                        StrokeThickness="1.7"
+                        StrokeLineCap="Round"
+                        Data="M 1,1 L 9,9 M 9,1 L 1,9" />
+                </Button>
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Main Window Body -->
+        <Grid Grid.Row="1"
+              RowDefinitions="Auto,Auto,*"
+              Margin="20"
+              RowSpacing="16">
+          <!-- AdwPreferencesGroup: Environment Folder -->
+          <Border Grid.Row="0"
+                  CornerRadius="14"
+                  BorderThickness="1"
+                  BorderBrush="{DynamicResource GnomeBorderBrush}"
+                  Background="{DynamicResource GnomeCardBg}"
+                  Padding="16">
+            <Grid RowDefinitions="Auto,Auto" RowSpacing="10">
+              <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <StackPanel Grid.Column="0" Spacing="1">
+                  <TextBlock Text="Environment Folder"
+                             FontSize="13.5"
+                             FontWeight="SemiBold" />
+                  <TextBlock Text="Both Antigravity-x64 and Antigravity IDE live as siblings at this path"
+                             FontSize="11.5"
+                             Foreground="{DynamicResource GnomeTextSecondary}" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Classes="flat"
+                        Content="Reset Default"
+                        Command="{Binding ResetDefaultPathCommand}"
+                        Padding="10,5"
+                        FontSize="12"
+                        VerticalAlignment="Center" />
+              </Grid>
+
+              <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBox Grid.Column="0"
+                         Text="{Binding InstallRootPath}"
+                         PlaceholderText="{Binding DefaultInstallRootPath}" />
+                <Button Grid.Column="1"
+                        Content="Browse…"
+                        Click="OnBrowseClicked" />
+              </Grid>
+            </Grid>
+          </Border>
+
+          <!-- Two Independent App Cards -->
+          <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="16">
+            <views:AppCardView Grid.Column="0" DataContext="{Binding AppCard}" />
+            <views:AppCardView Grid.Column="1" DataContext="{Binding IdeCard}" />
+          </Grid>
+
+          <!-- AdwExpanderRow: Collapsible Activity Log -->
+          <Expander Grid.Row="2"
+                    IsExpanded="{Binding IsLogExpanded}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
+            <Expander.Header>
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBlock Grid.Column="0"
+                           Text="Activity Log"
+                           FontSize="13.5"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+                <Button Grid.Column="1"
+                        Classes="flat"
+                        Content="Clear"
+                        Command="{Binding ClearLogCommand}"
+                        Padding="10,4"
+                        FontSize="12" />
+              </Grid>
+            </Expander.Header>
+
+            <Border CornerRadius="10"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource GnomeSubtleBorderBrush}"
+                    Padding="8"
+                    MinHeight="105"
+                    Background="{DynamicResource GnomeWellBg}">
+              <ListBox ItemsSource="{Binding ActivityLog}"
+                       Background="Transparent"
+                       BorderThickness="0">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding}"
+                               FontFamily="JetBrains Mono, Adwaita Mono, monospace"
+                               FontSize="11.5"
+                               TextWrapping="Wrap" />
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Border>
+          </Expander>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <!-- Invisible Edge/Corner Resize Grips for Borderless Window -->
+    <Border HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="5" Background="Transparent" Cursor="TopSide" Tag="North" PointerPressed="OnResizeEdgePressed" />
+    <Border HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="5" Background="Transparent" Cursor="BottomSide" Tag="South" PointerPressed="OnResizeEdgePressed" />
+    <Border HorizontalAlignment="Left" VerticalAlignment="Stretch" Width="5" Background="Transparent" Cursor="LeftSide" Tag="West" PointerPressed="OnResizeEdgePressed" />
+    <Border HorizontalAlignment="Right" VerticalAlignment="Stretch" Width="5" Background="Transparent" Cursor="RightSide" Tag="East" PointerPressed="OnResizeEdgePressed" />
+    <Border HorizontalAlignment="Left" VerticalAlignment="Top" Width="10" Height="10" Background="Transparent" Cursor="TopLeftCorner" Tag="NorthWest" PointerPressed="OnResizeEdgePressed" />
+    <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="10" Height="10" Background="Transparent" Cursor="TopRightCorner" Tag="NorthEast" PointerPressed="OnResizeEdgePressed" />
+    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="10" Height="10" Background="Transparent" Cursor="BottomLeftCorner" Tag="SouthWest" PointerPressed="OnResizeEdgePressed" />
+    <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="10" Height="10" Background="Transparent" Cursor="BottomRightCorner" Tag="SouthEast" PointerPressed="OnResizeEdgePressed" />
+  </Grid>
+</Window>

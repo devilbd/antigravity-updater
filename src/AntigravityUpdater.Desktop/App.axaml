@@ -1,0 +1,230 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AntigravityUpdater.Desktop.App"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="GnomeWindowBg">#222226</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeHeaderBg">#2A2A30</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeCardBg">#2E2E35</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWellBg">#1B1B1F</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeBorderBrush">#3D3D46</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeSubtleBorderBrush">#33333B</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeSeparatorBrush">#373740</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeTextPrimary">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeTextSecondary">#A0A0AB</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeButtonBg">#3C3C45</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeButtonHoverBg">#484853</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeButtonPressedBg">#313139</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeButtonBorderBrush">#4B4B56</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeFlatButtonHoverBg">#373740</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWinBtnBg">#36363F</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWinBtnHoverBg">#484854</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWinBtnPressedBg">#2D2D35</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomePillBg">#35353E</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeAccentBg">#3584E4</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeAccentHoverBg">#4B93E8</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeAccentPressedBg">#266CC0</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInputBg">#1B1B1F</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInputBorderBrush">#3F3F49</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInfoBannerBg">#1E2C3E</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInfoBannerBorderBrush">#2F4C70</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInfoBannerFg">#99C1F1</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWarningBg">#463314</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWarningFg">#F8E45C</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="GnomeWindowBg">#FAFAFB</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeHeaderBg">#F2F2F5</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeCardBg">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWellBg">#F1F1F4</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeBorderBrush">#DCDCE2</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeSubtleBorderBrush">#E6E6EC</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeSeparatorBrush">#E2E2E8</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeTextPrimary">#1E1E24</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeTextSecondary">#64646F</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeButtonBg">#E8E8EE</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeButtonHoverBg">#DDDDE5</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeButtonPressedBg">#D1D1DB</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeButtonBorderBrush">#D2D2DA</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeFlatButtonHoverBg">#EAEAEF</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWinBtnBg">#E4E4EC</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWinBtnHoverBg">#D4D4DF</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWinBtnPressedBg">#C5C5D2</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomePillBg">#EAEAEF</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeAccentBg">#3584E4</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeAccentHoverBg">#2A74CE</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeAccentPressedBg">#1E60B3</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInputBg">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInputBorderBrush">#CFCFD8</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInfoBannerBg">#EAF3FE</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInfoBannerBorderBrush">#BBD6F8</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeInfoBannerFg">#1C5AA6</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWarningBg">#FFF4D6</SolidColorBrush>
+          <SolidColorBrush x:Key="GnomeWarningFg">#9A6700</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- GNOME 50 (Adwaita) Typography & Controls -->
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="Inter, Adwaita Sans, Cantarell, sans-serif" />
+      <Setter Property="Foreground" Value="{DynamicResource GnomeTextPrimary}" />
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="Background" Value="{DynamicResource GnomeButtonBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource GnomeTextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeButtonBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Padding" Value="14,7" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GnomeButtonHoverBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeButtonBorderBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource GnomeTextPrimary}" />
+    </Style>
+
+    <Style Selector="Button:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GnomeButtonPressedBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource GnomeTextPrimary}" />
+    </Style>
+
+    <Style Selector="Button:disabled /template/ ContentPresenter">
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+
+    <!-- Adwaita Suggested Action (.accent) -->
+    <Style Selector="Button.accent">
+      <Setter Property="Background" Value="{DynamicResource GnomeAccentBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeAccentBg}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GnomeAccentHoverBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeAccentHoverBg}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style Selector="Button.accent:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GnomeAccentPressedBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeAccentPressedBg}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- Adwaita Flat Button -->
+    <Style Selector="Button.flat">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource GnomeTextPrimary}" />
+    </Style>
+
+    <Style Selector="Button.flat:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GnomeFlatButtonHoverBg}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource GnomeTextPrimary}" />
+    </Style>
+
+    <Style Selector="Button.flat:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GnomeButtonPressedBg}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <!-- Adwaita Pill Button -->
+    <Style Selector="Button.pill">
+      <Setter Property="CornerRadius" Value="99" />
+      <Setter Property="Padding" Value="16,7" />
+    </Style>
+
+    <!-- GNOME 50 Circular Window Control Buttons (Minimize, Maximize, Close) -->
+    <Style Selector="Button.gnome-window-btn">
+      <Setter Property="Width" Value="26" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="99" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="{DynamicResource GnomeWinBtnBg}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="Button.gnome-window-btn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GnomeWinBtnHoverBg}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Button.gnome-window-btn:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GnomeWinBtnPressedBg}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <!-- Adwaita Entry / TextBox -->
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="{DynamicResource GnomeInputBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource GnomeTextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeInputBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{DynamicResource GnomeInputBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeButtonBorderBrush}" />
+    </Style>
+
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{DynamicResource GnomeInputBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeAccentBg}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+
+    <!-- Adwaita ProgressBar -->
+    <Style Selector="ProgressBar">
+      <Setter Property="Height" Value="6" />
+      <Setter Property="CornerRadius" Value="3" />
+      <Setter Property="Background" Value="{DynamicResource GnomeButtonBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource GnomeAccentBg}" />
+    </Style>
+
+    <!-- Adwaita Expander Card -->
+    <Style Selector="Expander">
+      <Setter Property="Background" Value="{DynamicResource GnomeCardBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GnomeBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="14,10" />
+    </Style>
+
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="12,8" />
+    </Style>
+
+    <Style Selector="Expander /template/ Border#ExpanderContent">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="12,0,12,12" />
+    </Style>
+
+    <Style Selector="ListBoxItem">
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="6,4" />
+    </Style>
+  </Application.Styles>
+</Application>

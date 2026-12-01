@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AntigravityUpdater.Core</RootNamespace>
+    <AssemblyName>AntigravityUpdater.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AntigravityUpdater.Core.Tests" />
+  </ItemGroup>
+</Project>
