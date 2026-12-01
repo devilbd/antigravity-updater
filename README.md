@@ -5,6 +5,8 @@ A cross-platform desktop application built with **C# / .NET 11 (`net11.0`)** and
 - **Antigravity App** (`Antigravity-x64` or `Antigravity-arm64`)
 - **Antigravity IDE** (`Antigravity IDE`)
 
+![Antigravity Updater Demo](demo.gif)
+
 ## Features
 
 - **Independent Per-App Management:** Check, install, update, or reinstall **Antigravity App** and **Antigravity IDE** separately without affecting the sibling folder.
