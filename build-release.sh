@@ -23,7 +23,7 @@ usage() {
 Usage: ./build-release.sh [OPTIONS]
 
 Builds and tests Antigravity Updater in Release mode, publishes it, and creates
-a .zip archive in the project root directory.
+a .zip archive in the Downloads/ directory at the project root.
 
 Options:
   --rid <rid>              Target Runtime Identifier (default: host linux-x64 or linux-arm64)
@@ -31,7 +31,7 @@ Options:
   --framework-dependent    Publish framework-dependent instead of self-contained
   --single-file            Publish as a single-file executable
   --skip-tests             Skip running 'dotnet test -c Release'
-  -o, --output <path>      Output .zip path (default: <repo-root>/AntigravityUpdater-<rid>.zip)
+  -o, --output <path>      Output .zip path (default: <repo-root>/Downloads/AntigravityUpdater-<rid>.zip)
   -h, --help               Show this help message
 EOF
 }
@@ -80,9 +80,9 @@ done
 
 if [[ -z "$OUTPUT_ZIP" ]]; then
   if [[ "$SELF_CONTAINED" == "true" ]]; then
-    OUTPUT_ZIP="$SCRIPT_DIR/AntigravityUpdater-${RID}.zip"
+    OUTPUT_ZIP="$SCRIPT_DIR/Downloads/AntigravityUpdater-${RID}.zip"
   else
-    OUTPUT_ZIP="$SCRIPT_DIR/AntigravityUpdater-${RID}-framework-dependent.zip"
+    OUTPUT_ZIP="$SCRIPT_DIR/Downloads/AntigravityUpdater-${RID}-framework-dependent.zip"
   fi
 elif [[ "$OUTPUT_ZIP" != /* ]]; then
   OUTPUT_ZIP="$SCRIPT_DIR/$OUTPUT_ZIP"

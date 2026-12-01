@@ -73,14 +73,14 @@ dotnet test -c Release
 
 ## Building a Release Zip
 
-Use `build-release.sh` to run the Release test suite, publish `AntigravityUpdater.Desktop`, and package the output into a `.zip` archive in the repository root:
+Use `build-release.sh` to run the Release test suite, publish `AntigravityUpdater.Desktop`, and package the output into a `.zip` archive in the `Downloads/` folder:
 
 ```bash
 chmod +x build-release.sh
 ./build-release.sh
 ```
 
-By default this builds a self-contained Release package for your host Linux architecture (`linux-x64` or `linux-arm64`) and outputs `AntigravityUpdater-<rid>.zip` in the project root.
+By default this builds a self-contained Release package for your host Linux architecture (`linux-x64` or `linux-arm64`) and outputs `Downloads/AntigravityUpdater-<rid>.zip`.
 
 ### Script Options
 
