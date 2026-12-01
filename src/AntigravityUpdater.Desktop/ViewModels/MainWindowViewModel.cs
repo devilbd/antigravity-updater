@@ -14,6 +14,8 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private readonly IRuntimePlatformInfo _platform;
     private readonly ISettingsService _settingsService;
     private bool _isInitializing;
+    private string? _lastSavedPath;
+    private CancellationTokenSource? _persistCts;
 
     public string SessionDisplay => _platform.SessionDisplay;
     public string DefaultInstallRootPath => UpdaterSettings.GetDefaultInstallRoot();
@@ -66,10 +68,26 @@ public sealed partial class MainWindowViewModel : ObservableObject
         _isInitializing = true;
         try
         {
+            var settingsExisted = !string.IsNullOrWhiteSpace(_settingsService.SettingsFilePath) &&
+                                  File.Exists(_settingsService.SettingsFilePath);
+
             var settings = await _settingsService.LoadAsync();
-            InstallRootPath = string.IsNullOrWhiteSpace(settings.InstallRootPath)
+            var resolvedPath = string.IsNullOrWhiteSpace(settings.InstallRootPath)
                 ? UpdaterSettings.GetDefaultInstallRoot()
-                : settings.InstallRootPath;
+                : settings.InstallRootPath.Trim();
+
+            InstallRootPath = resolvedPath;
+
+            if (!settingsExisted || string.IsNullOrWhiteSpace(settings.InstallRootPath))
+            {
+                await _settingsService.SaveAsync(new UpdaterSettings { InstallRootPath = resolvedPath });
+            }
+
+            _lastSavedPath = resolvedPath;
+        }
+        catch (Exception ex)
+        {
+            AppendLog($"Failed to load settings: {ex.Message}");
         }
         finally
         {
@@ -77,6 +95,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
 
         AppendLog($"Environment path: {InstallRootPath}");
+        AppendLog($"Settings file: {_settingsService.SettingsFilePath}");
         await RefreshAllLocalAsync();
     }
 
@@ -85,22 +104,72 @@ public sealed partial class MainWindowViewModel : ObservableObject
         if (_isInitializing)
             return;
 
-        _ = PersistAndRefreshAsync(value);
+        _persistCts?.Cancel();
+        var cts = new CancellationTokenSource();
+        _persistCts = cts;
+
+        _ = PersistAndRefreshAsync(value, cts);
     }
 
-    private async Task PersistAndRefreshAsync(string newPath)
+    private async Task PersistAndRefreshAsync(string newPath, CancellationTokenSource cts)
     {
-        if (string.IsNullOrWhiteSpace(newPath))
+        try
+        {
+            await Task.Delay(150, cts.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        finally
+        {
+            if (ReferenceEquals(_persistCts, cts))
+                _persistCts = null;
+            cts.Dispose();
+        }
+
+        var trimmed = newPath.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed))
             return;
 
         try
         {
-            await _settingsService.SaveAsync(new UpdaterSettings { InstallRootPath = newPath.Trim() });
+            if (!string.Equals(_lastSavedPath, trimmed, StringComparison.Ordinal))
+            {
+                await _settingsService.SaveAsync(new UpdaterSettings { InstallRootPath = trimmed });
+                _lastSavedPath = trimmed;
+            }
+
             await RefreshAllLocalAsync();
         }
         catch (Exception ex)
         {
             AppendLog($"Failed to save settings: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Ensures any pending install-root change is written to disk before application shutdown.
+    /// </summary>
+    public async Task FlushSettingsAsync()
+    {
+        _persistCts?.Cancel();
+
+        var trimmed = InstallRootPath.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed) ||
+            string.Equals(_lastSavedPath, trimmed, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        try
+        {
+            await _settingsService.SaveAsync(new UpdaterSettings { InstallRootPath = trimmed }).ConfigureAwait(false);
+            _lastSavedPath = trimmed;
+        }
+        catch
+        {
+            // Best-effort flush on exit.
         }
     }
 

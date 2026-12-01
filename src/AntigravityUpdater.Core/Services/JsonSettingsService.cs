@@ -17,8 +17,11 @@ public sealed class JsonSettingsService : ISettingsService
 {
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
-        WriteIndented = true
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true
     };
+
+    private readonly SemaphoreSlim _ioLock = new(1, 1);
 
     public string SettingsFilePath { get; }
 
@@ -42,21 +45,27 @@ public sealed class JsonSettingsService : ISettingsService
 
     public async Task<UpdaterSettings> LoadAsync(CancellationToken cancellationToken = default)
     {
+        await _ioLock.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
             if (!File.Exists(SettingsFilePath))
                 return new UpdaterSettings();
 
             await using var stream = File.OpenRead(SettingsFilePath);
-            var loaded = await JsonSerializer.DeserializeAsync<UpdaterSettings>(stream, SerializerOptions, cancellationToken);
+            var loaded = await JsonSerializer.DeserializeAsync<UpdaterSettings>(stream, SerializerOptions, cancellationToken).ConfigureAwait(false);
             if (loaded is null || string.IsNullOrWhiteSpace(loaded.InstallRootPath))
                 return new UpdaterSettings();
 
+            loaded.InstallRootPath = loaded.InstallRootPath.Trim();
             return loaded;
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
             return new UpdaterSettings();
+        }
+        finally
+        {
+            _ioLock.Release();
         }
     }
 
@@ -64,16 +73,31 @@ public sealed class JsonSettingsService : ISettingsService
     {
         ArgumentNullException.ThrowIfNull(settings);
 
-        var dir = Path.GetDirectoryName(SettingsFilePath);
-        if (!string.IsNullOrWhiteSpace(dir))
-            Directory.CreateDirectory(dir);
-
-        var tempPath = SettingsFilePath + ".tmp";
-        await using (var stream = File.Create(tempPath))
+        await _ioLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+        string? tempPath = null;
+        try
         {
-            await JsonSerializer.SerializeAsync(stream, settings, SerializerOptions, cancellationToken);
-        }
+            var dir = Path.GetDirectoryName(SettingsFilePath);
+            if (!string.IsNullOrWhiteSpace(dir))
+                Directory.CreateDirectory(dir);
 
-        File.Move(tempPath, SettingsFilePath, overwrite: true);
+            tempPath = $"{SettingsFilePath}.{Guid.NewGuid():N}.tmp";
+            await using (var stream = File.Create(tempPath))
+            {
+                await JsonSerializer.SerializeAsync(stream, settings, SerializerOptions, cancellationToken).ConfigureAwait(false);
+            }
+
+            File.Move(tempPath, SettingsFilePath, overwrite: true);
+            tempPath = null;
+        }
+        finally
+        {
+            if (!string.IsNullOrWhiteSpace(tempPath) && File.Exists(tempPath))
+            {
+                try { File.Delete(tempPath); } catch { }
+            }
+
+            _ioLock.Release();
+        }
     }
 }

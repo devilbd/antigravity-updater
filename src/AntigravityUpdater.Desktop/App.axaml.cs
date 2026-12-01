@@ -58,7 +58,11 @@ public sealed partial class App : Application
 
             mainWindow.DataContext = viewModel;
             desktop.MainWindow = mainWindow;
-            desktop.Exit += (_, _) => _httpClient?.Dispose();
+            desktop.Exit += (_, _) =>
+            {
+                Task.Run(() => viewModel.FlushSettingsAsync()).GetAwaiter().GetResult();
+                _httpClient?.Dispose();
+            };
 
             _ = viewModel.InitializeAsync();
         }
